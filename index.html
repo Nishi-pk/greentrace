@@ -277,15 +277,7 @@ body { font-family: 'Inter', sans-serif; background: #eef7ee; color: #1a2e1a; mi
             </div>
           </div>
 
-          <!-- WEEKLY AVG BANNER -->
-          <div class="avg-banner" id="avg-banner">
-            <div class="avg-icon">📈</div>
-            <div>
-              <div class="avg-label">Your 7-day personal average</div>
-              <div class="avg-val" id="avg-val">—</div>
-              <div class="avg-trend" id="avg-trend"></div>
-            </div>
-          </div>
+
         </div>
 
       </div>
@@ -294,22 +286,12 @@ body { font-family: 'Inter', sans-serif; background: #eef7ee; color: #1a2e1a; mi
       <div class="bottom-row">
 
         <div class="card">
-          <div class="card-title">Impact Share</div>
-          <div class="card-sub" id="donut-sub">Submit to see breakdown.</div>
-          <div style="display:flex;flex-direction:column;align-items:center;">
-            <svg id="donut-svg" viewBox="0 0 140 140" style="width:140px;height:140px;">
-              <circle cx="70" cy="70" r="54" fill="none" stroke="#d4ecd4" stroke-width="14"/>
-              <circle id="donut-arc" cx="70" cy="70" r="54" fill="none" stroke="#27ae60" stroke-width="14"
-                stroke-dasharray="0 339.3" stroke-linecap="round"
-                transform="rotate(-90 70 70)" style="transition:stroke-dasharray .7s ease"/>
-              <text x="70" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="#1a5a2a" id="donut-pct">—</text>
-              <text x="70" y="82" text-anchor="middle" font-size="10" fill="#8aaa8a">of target</text>
-            </svg>
-            <div class="legend">
-              <div class="legend-row"><div class="legend-dot" style="background:#27ae60"></div>My Footprint</div>
-              <div class="legend-row"><div class="legend-dot" style="background:#d4ecd4"></div>Remaining Allowance</div>
-            </div>
-          </div>
+          <div class="card-title">Today vs Your 7-Day Average</div>
+          <div class="card-sub" id="compare-sub">Submit to see how today compares to your recent habit.</div>
+          <svg id="compare-svg" viewBox="0 0 300 180" style="width:100%;height:180px;">
+            <text x="150" y="100" text-anchor="middle" font-size="13" fill="#8aaa8a">No data yet</text>
+          </svg>
+          <div id="compare-msg" style="display:none;margin-top:10px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;text-align:center;"></div>
         </div>
 
         <div class="card">
@@ -448,16 +430,89 @@ function showWeeklyAvg(myRows, todayTotal) {
   }
 }
 
-// DONUT
-function renderDonut(total) {
-  const CIRC = 2 * Math.PI * 54;
-  const pct  = total / GREEN_TARGET; // vs green target, can exceed 100%
-  const dash = Math.min(pct, 1) * CIRC;
-  const col  = total <= GREEN_TARGET ? '#27ae60' : total <= WARN_TARGET ? '#f39c12' : '#e74c3c';
-  document.getElementById('donut-arc').setAttribute('stroke-dasharray', `${dash.toFixed(1)} ${CIRC.toFixed(1)}`);
-  document.getElementById('donut-arc').setAttribute('stroke', col);
-  document.getElementById('donut-pct').textContent = Math.round(pct*100) + '%';
-  document.getElementById('donut-sub').textContent = `vs green target of ${GREEN_TARGET} kg`;
+// COMPARISON CHART — Today vs 7-day avg vs Green Target
+function renderCompare(todayTotal, myRows) {
+  const avg  = calcWeeklyAvg(myRows) || todayTotal;
+  const NS   = 'http://www.w3.org/2000/svg';
+  const svg  = document.getElementById('compare-svg');
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  const W=300, H=180, pt=24, pb=44, pl=52, pr=16;
+  const bars = [
+    { label: 'Today',      val: todayTotal, col: todayTotal<=GREEN_TARGET?'#27ae60':todayTotal<=WARN_TARGET?'#f39c12':'#e74c3c' },
+    { label: '7-Day Avg',  val: avg,        col: avg<=GREEN_TARGET?'#27ae60':avg<=WARN_TARGET?'#f39c12':'#e74c3c' },
+    { label: '🟢 Target',  val: GREEN_TARGET, col: '#b7e4c7' }
+  ];
+  const maxVal = Math.max(...bars.map(b=>b.val), GREEN_TARGET+0.05);
+  const chartH = H - pt - pb;
+  const chartW = W - pl - pr;
+  const bw     = chartW / bars.length;
+  const yScale = v => pt + chartH - (v/maxVal)*chartH;
+  const bH     = v => (v/maxVal)*chartH;
+
+  // y gridlines
+  [0, 0.1, 0.2, 0.3].forEach(v => {
+    const y = yScale(v);
+    const line = document.createElementNS(NS,'line');
+    line.setAttribute('x1',pl); line.setAttribute('y1',y);
+    line.setAttribute('x2',W-pr); line.setAttribute('y2',y);
+    line.setAttribute('stroke','#eaf5ea'); line.setAttribute('stroke-width','1');
+    svg.appendChild(line);
+    const txt = document.createElementNS(NS,'text');
+    txt.setAttribute('x',pl-5); txt.setAttribute('y',y+4);
+    txt.setAttribute('font-size','9'); txt.setAttribute('fill','#8aaa8a');
+    txt.setAttribute('text-anchor','end');
+    txt.textContent = v.toFixed(2);
+    svg.appendChild(txt);
+  });
+
+  // bars
+  bars.forEach((b, i) => {
+    const x  = pl + i*bw + bw*0.2;
+    const bW = bw * 0.6;
+    const y  = yScale(b.val);
+    const h  = bH(b.val);
+
+    const rect = document.createElementNS(NS,'rect');
+    rect.setAttribute('x',x); rect.setAttribute('y',y);
+    rect.setAttribute('width',bW); rect.setAttribute('height',h);
+    rect.setAttribute('rx','6'); rect.setAttribute('fill',b.col);
+    svg.appendChild(rect);
+
+    // value on top of bar
+    const vTxt = document.createElementNS(NS,'text');
+    vTxt.setAttribute('x',x+bW/2); vTxt.setAttribute('y',y-6);
+    vTxt.setAttribute('font-size','10'); vTxt.setAttribute('font-weight','700');
+    vTxt.setAttribute('fill','#1a3a1a'); vTxt.setAttribute('text-anchor','middle');
+    vTxt.textContent = b.val.toFixed(2)+' kg';
+    svg.appendChild(vTxt);
+
+    // bar label below
+    const lTxt = document.createElementNS(NS,'text');
+    lTxt.setAttribute('x',x+bW/2); lTxt.setAttribute('y',H-pb+16);
+    lTxt.setAttribute('font-size','10'); lTxt.setAttribute('font-weight','600');
+    lTxt.setAttribute('fill','#4a6a4a'); lTxt.setAttribute('text-anchor','middle');
+    lTxt.textContent = b.label;
+    svg.appendChild(lTxt);
+  });
+
+  // comparison message
+  const msg    = document.getElementById('compare-msg');
+  msg.style.display = 'block';
+  if (todayTotal < avg) {
+    const diff = ((avg-todayTotal)/avg*100).toFixed(0);
+    msg.style.background = '#e8faf0'; msg.style.color = '#1a5a2a';
+    msg.textContent = `✅ ${diff}% better than your 7-day average — keep it up!`;
+  } else if (todayTotal > avg) {
+    const diff = ((todayTotal-avg)/avg*100).toFixed(0);
+    msg.style.background = '#fff0f0'; msg.style.color = '#8a0000';
+    msg.textContent = `⚠️ ${diff}% worse than your 7-day average — try one less item tomorrow.`;
+  } else {
+    msg.style.background = '#f5faf5'; msg.style.color = '#4a6a4a';
+    msg.textContent = `➡️ Same as your 7-day average.`;
+  }
+
+  document.getElementById('compare-sub').textContent = 'Your CO₂ today vs your recent average vs the green target.';
 }
 
 // TREND CHART
@@ -598,13 +653,12 @@ async function submitLog() {
     document.getElementById('eq-ph').textContent = Math.round(total*122);
 
     updateStatus(total);
-    renderDonut(total);
 
-    // personal trend + weekly avg
+    // personal trend + compare chart
     const mine = _allRows.filter(r => r.employee.toLowerCase() === name.toLowerCase());
     mine.push({ _date: new Date(), total_co2: total });
     renderTrend(mine);
-    showWeeklyAvg(mine, total);
+    renderCompare(total, mine);
 
     _allRows = [];
     loadChampion();
