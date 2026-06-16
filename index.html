@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCSC GreenTracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f7f0;
+  color: #1a2e1a;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.header {
+  background: white;
+  border-bottom: 1px solid #d4ecd4;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-logo { font-size: 20px; font-weight: 700; color: #1a7a3a; }
+.header-logo span { color: #2ecc71; }
+.header-sub { font-size: 13px; color: #6b8f6b; margin-top: 1px; }
+.office-limit {
+  display: flex; align-items: center; gap: 7px;
+  border: 1.5px solid #b8ddb8;
+  border-radius: 100px;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: #2d6a2d;
+  background: #f0faf0;
+  font-weight: 500;
+}
+.office-limit .dot {
+  width: 8px; height: 8px;
+  background: #2ecc71;
+  border-radius: 50%;
+}
+
+/* ── MAIN GRID ── */
+.main {
+  max-width: 1180px;
+  margin: 28px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+/* ── LEFT COLUMN ── */
+.left-col { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── CARDS ── */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid #ddeedd;
+  box-shadow: 0 2px 12px rgba(0,100,0,0.06);
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2e1a;
+  margin-bottom: 4px;
+  display: flex; align-items: center; gap-8px;
+}
+.card-sub { font-size: 12px; color: #7a9a7a; margin-bottom: 18px; }
+
+/* ── INPUT FORM ── */
+.input-card { border-top: 4px solid #2ecc71; }
+.input-card .card-title::before { content: '📈'; margin-right: 8px; }
+
+.inp-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a6a4a;
+  margin-bottom: 6px;
+  letter-spacing: .3px;
+}
+.inp-field {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1.5px solid #d0e8d0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1a2e1a;
+  background: #fafffe;
+  outline: none;
+  transition: border .2s;
+  margin-bottom: 14px;
+}
+.inp-field:focus { border-color: #2ecc71; }
+
+.items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.item-box { display: flex; flex-direction: column; }
+
+.qty-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d0e8d0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fafffe;
+}
+.qty-btn {
+  width: 36px; height: 38px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #2d8a4e;
+  cursor: pointer;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.qty-btn:hover { background: #eafaf0; }
+.qty-num {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2e1a;
+  border: none;
+  background: none;
+  outline: none;
+  font-family: inherit;
+}
+
+.btn-calc {
+  width: 100%;
+  padding: 13px;
+  background: #1a8a3a;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+  margin-top: 4px;
+}
+.btn-calc:hover { background: #147a30; transform: translateY(-1px); }
+.btn-calc:active { transform: translateY(0); }
+.btn-calc:disabled { background: #8ab88a; cursor: not-allowed; transform: none; }
+
+/* ── DID YOU KNOW ── */
+.fact-card { background: #f0faf0; border: 1px solid #c8e8c8; }
+.fact-label { font-size: 11px; font-weight: 700; color: #2d8a4e; letter-spacing: .8px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.fact-text { font-size: 13px; color: #2a4a2a; line-height: 1.55; }
+
+/* ── TIP ── */
+.tip-card { background: #fffbf0; border: 1px solid #f0d88a; }
+.tip-label { font-size: 11px; font-weight: 700; color: #a07010; letter-spacing: .8px; margin-bottom: 10px; }
+.tip-text { font-size: 13px; color: #4a3a10; line-height: 1.55; }
+
+/* ── RIGHT COLUMN ── */
+.right-col { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── TOP ROW ── */
+.top-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* ── ECO STATUS ── */
+.status-card {
+  background: #f0faf4;
+  border: 2px solid #2ecc71;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 160px;
+}
+.status-face { font-size: 48px; margin-bottom: 8px; line-height: 1; }
+.status-title { font-size: 16px; font-weight: 700; color: #1a7a3a; margin-bottom: 6px; }
+.status-msg { font-size: 13px; color: #4a7a4a; line-height: 1.45; }
+
+/* ── CHAMPION ── */
+.champ-card {
+  background: linear-gradient(135deg, #1a5c2a 0%, #2d8a4e 100%);
+  border-radius: 18px;
+  padding: 22px;
+  color: white;
+  text-align: center;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 160px;
+  position: relative;
+  overflow: hidden;
+}
+.champ-card::before {
+  content: '';
+  position: absolute; top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+}
+.champ-trophy { font-size: 28px; margin-bottom: 6px; }
+.champ-label { font-size: 11px; font-weight: 600; letter-spacing: .8px; opacity: .75; margin-bottom: 8px; }
+.champ-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.champ-co2 { font-size: 13px; opacity: .8; }
+.champ-date { font-size: 11px; opacity: .6; margin-top: 4px; }
+
+/* ── DAILY SUMMARY ── */
+.summary-card { min-height: 160px; }
+.summary-date { font-size: 12px; color: #7a9a7a; margin-bottom: 14px; }
+.co2-big { font-size: 52px; font-weight: 700; color: #1a8a3a; line-height: 1; }
+.co2-unit { font-size: 12px; font-weight: 600; color: #4a7a4a; letter-spacing: .8px; margin-top: 4px; margin-bottom: 14px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; color: #5a8a5a; margin-bottom: 6px; }
+.progress-bar { background: #d4ecd4; border-radius: 100px; height: 8px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 100px; background: #2ecc71; transition: width .6s ease; }
+.equiv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.equiv-box { background: #f5faf5; border-radius: 12px; padding: 12px; text-align: center; border: 1px solid #ddeedd; }
+.equiv-val { font-size: 20px; font-weight: 700; color: #1a5a2a; }
+.equiv-lbl { font-size: 11px; color: #7a9a7a; margin-top: 2px; letter-spacing: .3px; }
+
+/* ── BOTTOM ROW ── */
+.bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ── DONUT ── */
+.donut-wrap { position: relative; width: 160px; height: 160px; margin: 0 auto; }
+.donut-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+}
+.donut-pct { font-size: 22px; font-weight: 700; color: #1a5a2a; }
+.donut-lbl { font-size: 11px; color: #7a9a7a; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3a5a3a; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── TREND CHART ── */
+.chart-wrap { position: relative; height: 190px; }
+
+/* ── TOAST ── */
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #1a5a2a;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 999;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* ── LOADING ── */
+.loading-spin {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+  .top-row { grid-template-columns: 1fr 1fr; }
+  .top-row .summary-card { grid-column: 1/-1; }
+}
+@media (max-width: 540px) {
+  .top-row { grid-template-columns: 1fr; }
+  .bottom-row { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div>
+      <div class="header-logo">🌿 FCSC <span>GreenTracker</span></div>
+      <div class="header-sub">Monitor your daily carbon footprint and build sustainable habits.</div>
+    </div>
+  </div>
+  <div class="office-limit">
+    <div class="dot"></div>
+    Office Limit: 0.9 kg CO₂/day
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ══ LEFT COLUMN ══ -->
+  <div class="left-col">
+
+    <!-- INPUT CARD -->
+    <div class="card input-card">
+      <div class="card-title">Daily Input</div>
+      <div class="card-sub">Enter your usage for today.</div>
+
+      <div class="inp-label">Employee Name</div>
+      <input class="inp-field" id="inp-name" type="text" placeholder="e.g. Sarah Ahmed">
+
+      <div class="inp-label">Email</div>
+      <input class="inp-field" id="inp-email" type="email" placeholder="e.g. sarah@fcsc.ae">
+
+      <div class="items-grid">
+        <div class="item-box">
+          <div class="inp-label">🍶 Bottles</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="chg('bottles',-1)">−</button>
+            <input class="qty-num" id="v-bottles" type="number" value="0" min="0" oninput="updateLive()">
+            <button class="qty-btn" onclick="chg('bottles',1)">+</button>
+          </div>
+        </div>
+        <div class="item-box">
+          <div class="inp-label">🍴 Cutlery</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="chg('cutlery',-1)">−</button>
+            <input class="qty-num" id="v-cutlery" type="number" value="0" min="0" oninput="updateLive()">
+            <button class="qty-btn" onclick="chg('cutlery',1)">+</button>
+          </div>
+        </div>
+        <div class="item-box" style="grid-column:1/-1">
+          <div class="inp-label">🥤 Cups</div>
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="chg('cups',-1)">−</button>
+            <input class="qty-num" id="v-cups" type="number" value="0" min="0" oninput="updateLive()">
+            <button class="qty-btn" onclick="chg('cups',1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc" id="btn-submit" onclick="submitLog()">Calculate Impact</button>
+    </div>
+
+    <!-- DID YOU KNOW -->
+    <div class="card fact-card">
+      <div class="fact-label">🌿 DID YOU KNOW?</div>
+      <div class="fact-text" id="fact-text">Loading a sustainability fact…</div>
+    </div>
+
+    <!-- TIP -->
+    <div class="card tip-card">
+      <div class="tip-label">💡 ACTIONABLE TIP</div>
+      <div class="tip-text" id="tip-text">Loading tip…</div>
+    </div>
+
+  </div>
+
+  <!-- ══ RIGHT COLUMN ══ -->
+  <div class="right-col">
+
+    <!-- TOP ROW: status | champion | summary -->
+    <div class="top-row">
+
+      <!-- ECO STATUS -->
+      <div class="status-card" id="status-card">
+        <div class="status-face" id="status-face">🌿</div>
+        <div class="status-title" id="status-title">Ready to log</div>
+        <div class="status-msg" id="status-msg">Enter your items and hit Calculate.</div>
+      </div>
+
+      <!-- CHAMPION -->
+      <div class="champ-card">
+        <div class="champ-trophy">🏆</div>
+        <div class="champ-label">ECO CHAMPION</div>
+        <div class="champ-name" id="champ-name">Loading…</div>
+        <div class="champ-co2" id="champ-co2"></div>
+        <div class="champ-date" id="champ-date"></div>
+      </div>
+
+      <!-- DAILY SUMMARY -->
+      <div class="card summary-card" id="summary-card">
+        <div class="card-title">Daily Summary</div>
+        <div class="summary-date" id="summary-date">Submit your data to see your summary.</div>
+        <div class="co2-big" id="co2-big">—</div>
+        <div class="co2-unit">KG CO₂ PRODUCED</div>
+        <div class="progress-label">
+          <span>Usage vs Limit</span>
+          <span id="pct-label">—</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+        <div class="equiv-row">
+          <div class="equiv-box">
+            <div class="equiv-val" id="eq-km">—</div>
+            <div class="equiv-lbl">DRIVING EQUIV.</div>
+          </div>
+          <div class="equiv-box">
+            <div class="equiv-val" id="eq-phones">—</div>
+            <div class="equiv-lbl">PHONES CHARGED</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM ROW: donut | trend -->
+    <div class="bottom-row">
+
+      <!-- IMPACT SHARE DONUT -->
+      <div class="card">
+        <div class="card-title">Impact Share</div>
+        <div class="card-sub" id="donut-sub">Submit to see breakdown.</div>
+        <div class="donut-wrap">
+          <canvas id="donut-chart"></canvas>
+          <div class="donut-center">
+            <div class="donut-pct" id="donut-pct">—</div>
+            <div class="donut-lbl">of limit</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#2ecc71"></div> My Footprint</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#d4ecd4"></div> Remaining Allowance</div>
+        </div>
+      </div>
+
+      <!-- TREND -->
+      <div class="card">
+        <div class="card-title">Trend (Last 7 Entries)</div>
+        <div class="card-sub" id="trend-sub">Submit to load your trend.</div>
+        <div class="chart-wrap"><canvas id="trend-chart"></canvas></div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIG ──
+const SHEET_READ  = "https://docs.google.com/spreadsheets/d/1zGJEDTp8MYWXuMx68aJrilgRBVuMyTGVuqBNeTR3vN0/export?format=csv&gid=0";
+const SHEET_WRITE = "https://script.google.com/macros/s/AKfycbwewzoqph41PRcyunZxirldkcjHu6bSFwMIq6XroQQ6G4v3iAOar8-iIaMySSUL2ZH91g/exec";
+const OFFICE_LIMIT = 0.9;
+const CO2 = { bottles: 0.08, cutlery: 0.02, cups: 0.03 };
+
+const FACTS = [
+  "A plastic bottle can take up to 450 years to decompose in the ocean. 🌊",
+  "A glass bottle can take up to 1 million years to decompose. ⏳",
+  "Every year, 8 million tonnes of plastic end up in our oceans. 🐋",
+  "Producing one plastic bottle emits roughly 80g of CO₂. 🌍",
+  "Only 9% of all plastic ever produced has been recycled. ♻️"
+];
+const TIPS = [
+  "Bring your own reusable cutlery set tomorrow! 🍴",
+  "Try a small experiment: bring a reusable bottle and see how easy it feels. 🥤",
+  "One personal mug a day can replace hundreds of disposable cups each year. ☕",
+  "What if your team tried a plastic-free week? Small challenges create big change. 🤝",
+  "Carry a cloth bag — it can replace 500+ plastic bags over its lifetime. 🛍️"
+];
+
+document.getElementById('fact-text').textContent = FACTS[Math.floor(Math.random()*FACTS.length)];
+document.getElementById('tip-text').textContent  = TIPS[Math.floor(Math.random()*TIPS.length)];
+
+// ── QTY CONTROLS ──
+function chg(item, delta) {
+  const el = document.getElementById('v-' + item);
+  el.value = Math.max(0, parseInt(el.value||0) + delta);
+  updateLive();
+}
+function updateLive() {
+  // Just keeps values non-negative
+  ['bottles','cutlery','cups'].forEach(k => {
+    const el = document.getElementById('v-'+k);
+    if (parseInt(el.value) < 0) el.value = 0;
+  });
+}
+function getQty() {
+  return {
+    bottles: parseInt(document.getElementById('v-bottles').value)||0,
+    cutlery: parseInt(document.getElementById('v-cutlery').value)||0,
+    cups:    parseInt(document.getElementById('v-cups').value)||0
+  };
+}
+function calcCO2(q) {
+  return q.bottles*CO2.bottles + q.cutlery*CO2.cutlery + q.cups*CO2.cups;
+}
+
+// ── CHARTS ──
+let donutChart = null, trendChart = null;
+
+function renderDonut(total) {
+  const remaining = Math.max(OFFICE_LIMIT - total, 0);
+  const pct = Math.min(Math.round(total/OFFICE_LIMIT*100), 100);
+  document.getElementById('donut-pct').textContent = pct + '%';
+  document.getElementById('donut-sub').textContent = `Your footprint vs the ${OFFICE_LIMIT} kg office limit.`;
+
+  const color = total <= OFFICE_LIMIT*0.6 ? '#2ecc71' : total <= OFFICE_LIMIT ? '#f4c430' : '#e74c3c';
+  const ctx = document.getElementById('donut-chart').getContext('2d');
+  if (donutChart) donutChart.destroy();
+  donutChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [total, remaining],
+        backgroundColor: [color, '#d4ecd4'],
+        borderWidth: 0,
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      cutout: '72%',
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      animation: { duration: 700 }
+    }
+  });
+}
+
+function renderTrend(rows) {
+  const last7 = rows.slice(-7);
+  if (!last7.length) return;
+  document.getElementById('trend-sub').textContent = `Your last ${last7.length} logged entries.`;
+
+  const labels = last7.map(r => {
+    const d = r._date;
+    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace(',','');
+  });
+  const data = last7.map(r => +r.total_co2.toFixed(3));
+  const ctx = document.getElementById('trend-chart').getContext('2d');
+  if (trendChart) trendChart.destroy();
+  trendChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'kg CO₂',
+        data,
+        backgroundColor: data.map(v => v <= OFFICE_LIMIT*0.6 ? 'rgba(46,204,113,0.75)' : v <= OFFICE_LIMIT ? 'rgba(244,196,48,0.75)' : 'rgba(231,76,60,0.75)'),
+        borderRadius: 6,
+        borderSkipped: false
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} kg CO₂` } } },
+      scales: {
+        x: { grid: { display:false }, ticks: { font: { size:10 }, maxRotation:45 } },
+        y: { grid: { color:'#eaf5ea' }, ticks: { font: { size:11 } }, beginAtZero: true }
+      }
+    }
+  });
+}
+
+// ── PARSE SHEET ──
+function parseSheet(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z_]/g,''));
+  return lines.slice(1).map(line => {
+    const vals = line.split(',');
+    const obj = {};
+    headers.forEach((h,i) => obj[h] = (vals[i]||'').trim());
+    obj.employee    = obj.employee || obj.name || '';
+    obj.bottles     = parseFloat(obj.bottles)||0;
+    obj.cutlery     = parseFloat(obj.cutlery)||0;
+    obj.cups        = parseFloat(obj.cups)||0;
+    obj.paper_items = parseFloat(obj.paper_items)||0;
+    obj.total_co2   = obj.bottles*0.08 + obj.cutlery*0.02 + obj.cups*0.03 + obj.paper_items*0.02;
+    const raw = obj.date||'';
+    if (raw.includes('/')) {
+      const [d,m,y] = raw.split('/');
+      obj._date = new Date(`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`);
+    } else {
+      obj._date = new Date(raw);
+    }
+    return obj;
+  }).filter(r => r.employee && !isNaN(obj => obj._date));
+}
+
+// ── LOAD CHAMPION on page load ──
+async function loadChampion() {
+  try {
+    const res  = await fetch(SHEET_READ);
+    const text = await res.text();
+    const lines = text.trim().split('\n');
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z_]/g,''));
+
+    const rows = lines.slice(1).map(line => {
+      const vals = line.split(',');
+      const obj = {};
+      headers.forEach((h,i) => obj[h] = (vals[i]||'').trim());
+      obj.employee = obj.employee || obj.name || '';
+      obj.bottles  = parseFloat(obj.bottles)||0;
+      obj.cutlery  = parseFloat(obj.cutlery)||0;
+      obj.cups     = parseFloat(obj.cups)||0;
+      obj.paper_items = parseFloat(obj.paper_items)||0;
+      obj.total_co2 = obj.bottles*0.08 + obj.cutlery*0.02 + obj.cups*0.03 + obj.paper_items*0.02;
+      const raw = obj.date||'';
+      let d;
+      if (raw.includes('/')) {
+        const [dd,mm,yy] = raw.split('/');
+        d = new Date(`${yy}-${mm.padStart(2,'0')}-${dd.padStart(2,'0')}`);
+      } else { d = new Date(raw); }
+      obj._date = d;
+      return obj;
+    }).filter(r => r.employee && r._date instanceof Date && !isNaN(r._date));
+
+    if (!rows.length) { document.getElementById('champ-name').textContent='No data yet'; return; }
+
+    // find latest date
+    const latestDate = rows.reduce((m,r)=>r._date>m?r._date:m, new Date(0));
+    const latestStr  = latestDate.toISOString().slice(0,10);
+    const dayRows    = rows.filter(r=>r._date.toISOString().slice(0,10)===latestStr);
+
+    if (!dayRows.length) { document.getElementById('champ-name').textContent='No data yet'; return; }
+
+    const champ = dayRows.reduce((m,r)=>r.total_co2<m.total_co2?r:m, dayRows[0]);
+    document.getElementById('champ-name').textContent = champ.employee;
+    document.getElementById('champ-co2').textContent  = `${champ.total_co2.toFixed(2)} kg CO₂`;
+    document.getElementById('champ-date').textContent = `📅 ${latestDate.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}`;
+
+    // store rows globally for trend after submit
+    window._allRows = rows;
+  } catch(e) {
+    document.getElementById('champ-name').textContent = 'Unavailable';
+  }
+}
+loadChampion();
+
+// ── UPDATE STATUS CARD ──
+function updateStatus(total) {
+  const card  = document.getElementById('status-card');
+  const face  = document.getElementById('status-face');
+  const title = document.getElementById('status-title');
+  const msg   = document.getElementById('status-msg');
+
+  if (total <= OFFICE_LIMIT * 0.6) {
+    card.style.background = '#f0faf4'; card.style.borderColor = '#2ecc71';
+    face.textContent = '😊'; title.style.color = '#1a7a3a';
+    title.textContent = 'Eco-Superstar! 🌟';
+    msg.textContent = "You're crushing it! The planet loves you.";
+  } else if (total <= OFFICE_LIMIT) {
+    card.style.background = '#fffbf0'; card.style.borderColor = '#f4c430';
+    face.textContent = '🙂'; title.style.color = '#8a6000';
+    title.textContent = 'On Track 👍';
+    msg.textContent = "Good effort! A little mindfulness goes a long way.";
+  } else {
+    card.style.background = '#fff5f5'; card.style.borderColor = '#e74c3c';
+    face.textContent = '😟'; title.style.color = '#a00000';
+    title.textContent = 'Needs Attention ⚠️';
+    msg.textContent = "Above the limit today. Let's try a greener tomorrow.";
+  }
+}
+
+// ── SUBMIT ──
+async function submitLog() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  if (!name)  { showToast('❌ Please enter your name.'); return; }
+  if (!email) { showToast('❌ Please enter your email.'); return; }
+
+  const q     = getQty();
+  const total = calcCO2(q);
+  const today = new Date().toISOString().slice(0,10);
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spin"></span>Saving…';
+
+  try {
+    await fetch(SHEET_WRITE, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date: today, employee: name, email, bottles: q.bottles, cutlery: q.cutlery, cups: q.cups, paper_items: 0, plates: 0 })
+    });
+
+    // ── UPDATE UI ──
+    const pct = Math.min(Math.round(total/OFFICE_LIMIT*100),100);
+    const km  = (total*5).toFixed(1);
+    const ph  = Math.round(total*122);
+
+    document.getElementById('co2-big').textContent   = total.toFixed(3);
+    document.getElementById('summary-date').textContent = `${name}'s footprint for ${new Date().toLocaleDateString('en-US',{month:'numeric',day:'numeric',year:'numeric'})}`;
+    document.getElementById('pct-label').textContent = pct + '%';
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-fill').style.background = total<=OFFICE_LIMIT*0.6?'#2ecc71':total<=OFFICE_LIMIT?'#f4c430':'#e74c3c';
+    document.getElementById('eq-km').textContent     = km + ' km';
+    document.getElementById('eq-phones').textContent = ph;
+
+    updateStatus(total);
+    renderDonut(total);
+
+    // Trend: filter user's own rows
+    if (window._allRows) {
+      const myRows = window._allRows.filter(r => r.employee.toLowerCase() === name.toLowerCase());
+      // add today's entry for trend
+      myRows.push({ _date: new Date(), total_co2: total });
+      renderTrend(myRows);
+    }
+
+    // refresh champion
+    window._allRows = null;
+    loadChampion();
+
+    showToast(`✅ Logged! ${total.toFixed(3)} kg CO₂ today.`);
+  } catch(e) {
+    showToast('❌ Failed to save. Check your connection.');
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Calculate Impact';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display='none', 4000);
+}
+</script>
+</body>
+</html>
