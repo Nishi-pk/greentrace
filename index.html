@@ -5,18 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FCSC GreenTracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #eef7ee; color: #1a2e1a; min-height: 100vh; }
 
-body {
-  font-family: 'Inter', sans-serif;
-  background: #f0f7f0;
-  color: #1a2e1a;
-  min-height: 100vh;
-}
-
-/* ── HEADER ── */
+/* HEADER */
 .header {
   background: white;
   border-bottom: 1px solid #d4ecd4;
@@ -25,261 +18,154 @@ body {
   align-items: center;
   justify-content: space-between;
 }
-.header-left { display: flex; align-items: center; gap: 10px; }
-.header-logo { font-size: 20px; font-weight: 700; color: #1a7a3a; }
-.header-logo span { color: #2ecc71; }
-.header-sub { font-size: 13px; color: #6b8f6b; margin-top: 1px; }
-.office-limit {
+.logo { font-size: 20px; font-weight: 700; color: #1a7a3a; }
+.logo span { color: #27ae60; }
+.logo-sub { font-size: 12px; color: #7a9a7a; margin-top: 2px; }
+.badge {
   display: flex; align-items: center; gap: 7px;
-  border: 1.5px solid #b8ddb8;
-  border-radius: 100px;
-  padding: 7px 16px;
-  font-size: 13px;
-  color: #2d6a2d;
-  background: #f0faf0;
-  font-weight: 500;
+  border: 1.5px solid #b8ddb8; border-radius: 100px;
+  padding: 7px 16px; font-size: 13px; color: #2d6a2d;
+  background: #f0faf0; font-weight: 500; white-space: nowrap;
 }
-.office-limit .dot {
-  width: 8px; height: 8px;
-  background: #2ecc71;
-  border-radius: 50%;
-}
+.badge-dot { width: 8px; height: 8px; background: #27ae60; border-radius: 50%; flex-shrink: 0; }
 
-/* ── MAIN GRID ── */
-.main {
-  max-width: 1180px;
-  margin: 28px auto;
-  padding: 0 24px;
+/* PAGE */
+.page { padding: 24px 28px; max-width: 1200px; margin: 0 auto; }
+
+/* MAIN GRID */
+.grid-main {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 22px;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
   align-items: start;
 }
 
-/* ── LEFT COLUMN ── */
-.left-col { display: flex; flex-direction: column; gap: 16px; }
+/* SIDEBAR */
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
 
-/* ── CARDS ── */
+/* RIGHT */
+.right { display: flex; flex-direction: column; gap: 16px; }
+
+/* TOP + BOTTOM ROWS */
+.top-row    { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.bottom-row { display: grid; grid-template-columns: 1fr 1fr;     gap: 16px; }
+
+/* CARD */
 .card {
   background: white;
-  border-radius: 18px;
-  padding: 22px;
+  border-radius: 16px;
+  padding: 20px;
   border: 1px solid #ddeedd;
-  box-shadow: 0 2px 12px rgba(0,100,0,0.06);
+  box-shadow: 0 1px 8px rgba(0,80,0,0.06);
 }
-.card-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a2e1a;
-  margin-bottom: 4px;
-  display: flex; align-items: center; gap-8px;
-}
-.card-sub { font-size: 12px; color: #7a9a7a; margin-bottom: 18px; }
+.card-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.card-sub   { font-size: 12px; color: #8aaa8a; margin-bottom: 14px; }
 
-/* ── INPUT FORM ── */
-.input-card { border-top: 4px solid #2ecc71; }
-.input-card .card-title::before { content: '📈'; margin-right: 8px; }
-
-.inp-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #4a6a4a;
-  margin-bottom: 6px;
-  letter-spacing: .3px;
+/* INPUT */
+.input-card { border-top: 4px solid #27ae60; }
+.field-lbl  { font-size: 12px; font-weight: 600; color: #4a6a4a; margin-bottom: 5px; }
+.text-inp {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid #d0e8d0; border-radius: 10px;
+  font-family: inherit; font-size: 14px; color: #1a2e1a;
+  background: #fafffe; outline: none; margin-bottom: 12px;
 }
-.inp-field {
-  width: 100%;
-  padding: 10px 13px;
-  border: 1.5px solid #d0e8d0;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 14px;
-  color: #1a2e1a;
-  background: #fafffe;
-  outline: none;
-  transition: border .2s;
-  margin-bottom: 14px;
-}
-.inp-field:focus { border-color: #2ecc71; }
+.text-inp:focus { border-color: #27ae60; }
 
-.items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.item-box { display: flex; flex-direction: column; }
+.items-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.item-full  { margin-bottom: 14px; }
 
 .qty-wrap {
-  display: flex;
-  align-items: center;
-  border: 1.5px solid #d0e8d0;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fafffe;
+  display: flex; align-items: center;
+  border: 1.5px solid #d0e8d0; border-radius: 10px;
+  background: #fafffe; overflow: hidden;
 }
 .qty-btn {
-  width: 36px; height: 38px;
-  background: none;
-  border: none;
-  font-size: 18px;
-  color: #2d8a4e;
-  cursor: pointer;
-  transition: background .15s;
-  flex-shrink: 0;
+  width: 36px; height: 38px; background: none; border: none;
+  font-size: 18px; color: #27ae60; cursor: pointer; flex-shrink: 0;
 }
 .qty-btn:hover { background: #eafaf0; }
-.qty-num {
-  flex: 1;
-  text-align: center;
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a2e1a;
-  border: none;
-  background: none;
-  outline: none;
-  font-family: inherit;
+.qty-val {
+  flex: 1; text-align: center; font-size: 15px;
+  font-weight: 600; color: #1a2e1a;
 }
 
 .btn-calc {
-  width: 100%;
-  padding: 13px;
-  background: #1a8a3a;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background .2s, transform .1s;
-  margin-top: 4px;
+  width: 100%; padding: 13px;
+  background: #1e8a3c; color: white; border: none;
+  border-radius: 12px; font-size: 15px; font-weight: 600;
+  font-family: inherit; cursor: pointer; margin-top: 4px;
 }
-.btn-calc:hover { background: #147a30; transform: translateY(-1px); }
-.btn-calc:active { transform: translateY(0); }
-.btn-calc:disabled { background: #8ab88a; cursor: not-allowed; transform: none; }
+.btn-calc:hover    { background: #167030; }
+.btn-calc:disabled { background: #7ab07a; cursor: not-allowed; }
 
-/* ── DID YOU KNOW ── */
-.fact-card { background: #f0faf0; border: 1px solid #c8e8c8; }
-.fact-label { font-size: 11px; font-weight: 700; color: #2d8a4e; letter-spacing: .8px; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-.fact-text { font-size: 13px; color: #2a4a2a; line-height: 1.55; }
+/* FACT / TIP */
+.fact-card { background: #f0faf2; border: 1px solid #c0e8c0; }
+.fact-lbl  { font-size: 11px; font-weight: 700; color: #27ae60; letter-spacing: .7px; margin-bottom: 8px; }
+.fact-txt  { font-size: 13px; color: #2a4a2a; line-height: 1.55; }
+.tip-card  { background: #fffbf0; border: 1px solid #f0d87a; }
+.tip-lbl   { font-size: 11px; font-weight: 700; color: #a07010; letter-spacing: .7px; margin-bottom: 8px; }
+.tip-txt   { font-size: 13px; color: #4a3a10; line-height: 1.55; }
 
-/* ── TIP ── */
-.tip-card { background: #fffbf0; border: 1px solid #f0d88a; }
-.tip-label { font-size: 11px; font-weight: 700; color: #a07010; letter-spacing: .8px; margin-bottom: 10px; }
-.tip-text { font-size: 13px; color: #4a3a10; line-height: 1.55; }
-
-/* ── RIGHT COLUMN ── */
-.right-col { display: flex; flex-direction: column; gap: 16px; }
-
-/* ── TOP ROW ── */
-.top-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-
-/* ── ECO STATUS ── */
+/* STATUS */
 .status-card {
-  background: #f0faf4;
-  border: 2px solid #2ecc71;
-  border-radius: 18px;
-  padding: 22px;
-  text-align: center;
+  border-radius: 16px; padding: 20px;
+  border: 2px solid #27ae60; background: #f2faf4;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  min-height: 160px;
+  text-align: center; min-height: 200px;
+  box-shadow: 0 1px 8px rgba(0,80,0,0.06);
 }
-.status-face { font-size: 48px; margin-bottom: 8px; line-height: 1; }
-.status-title { font-size: 16px; font-weight: 700; color: #1a7a3a; margin-bottom: 6px; }
-.status-msg { font-size: 13px; color: #4a7a4a; line-height: 1.45; }
+.status-icon  { font-size: 46px; margin-bottom: 10px; }
+.status-title { font-size: 15px; font-weight: 700; color: #1a7a3a; margin-bottom: 6px; }
+.status-msg   { font-size: 13px; color: #4a7a4a; line-height: 1.45; }
 
-/* ── CHAMPION ── */
+/* CHAMPION */
 .champ-card {
-  background: linear-gradient(135deg, #1a5c2a 0%, #2d8a4e 100%);
-  border-radius: 18px;
-  padding: 22px;
-  color: white;
-  text-align: center;
+  border-radius: 16px; padding: 20px;
+  background: linear-gradient(145deg, #1a5c2a, #27ae60);
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  min-height: 160px;
-  position: relative;
-  overflow: hidden;
+  text-align: center; min-height: 200px;
+  box-shadow: 0 1px 8px rgba(0,80,0,0.1);
+  position: relative; overflow: hidden; color: white;
 }
 .champ-card::before {
-  content: '';
-  position: absolute; top: -20px; right: -20px;
-  width: 80px; height: 80px;
-  background: rgba(255,255,255,0.06);
+  content: ''; position: absolute; top: -24px; right: -24px;
+  width: 90px; height: 90px; background: rgba(255,255,255,0.07);
   border-radius: 50%;
 }
-.champ-trophy { font-size: 28px; margin-bottom: 6px; }
-.champ-label { font-size: 11px; font-weight: 600; letter-spacing: .8px; opacity: .75; margin-bottom: 8px; }
-.champ-name { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-.champ-co2 { font-size: 13px; opacity: .8; }
-.champ-date { font-size: 11px; opacity: .6; margin-top: 4px; }
+.champ-trophy { font-size: 30px; margin-bottom: 6px; }
+.champ-lbl    { font-size: 11px; font-weight: 700; letter-spacing: .9px; opacity: .7; margin-bottom: 8px; }
+.champ-name   { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.champ-co2    { font-size: 13px; opacity: .8; }
+.champ-date   { font-size: 11px; opacity: .55; margin-top: 5px; }
 
-/* ── DAILY SUMMARY ── */
-.summary-card { min-height: 160px; }
-.summary-date { font-size: 12px; color: #7a9a7a; margin-bottom: 14px; }
-.co2-big { font-size: 52px; font-weight: 700; color: #1a8a3a; line-height: 1; }
-.co2-unit { font-size: 12px; font-weight: 600; color: #4a7a4a; letter-spacing: .8px; margin-top: 4px; margin-bottom: 14px; }
-.progress-label { display: flex; justify-content: space-between; font-size: 12px; color: #5a8a5a; margin-bottom: 6px; }
-.progress-bar { background: #d4ecd4; border-radius: 100px; height: 8px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 100px; background: #2ecc71; transition: width .6s ease; }
-.equiv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-.equiv-box { background: #f5faf5; border-radius: 12px; padding: 12px; text-align: center; border: 1px solid #ddeedd; }
-.equiv-val { font-size: 20px; font-weight: 700; color: #1a5a2a; }
-.equiv-lbl { font-size: 11px; color: #7a9a7a; margin-top: 2px; letter-spacing: .3px; }
+/* SUMMARY */
+.summary-card { min-height: 200px; }
+.summary-date { font-size: 12px; color: #8aaa8a; margin-bottom: 12px; }
+.co2-big      { font-size: 46px; font-weight: 700; color: #1a8a3a; line-height: 1; }
+.co2-unit     { font-size: 11px; font-weight: 700; color: #4a7a4a; letter-spacing: .8px; margin: 4px 0 12px; }
+.prog-row     { display: flex; justify-content: space-between; font-size: 12px; color: #5a8a5a; margin-bottom: 5px; }
+.prog-bar     { background: #d8eed8; border-radius: 100px; height: 7px; overflow: hidden; }
+.prog-fill    { height: 100%; border-radius: 100px; background: #27ae60; width: 0; transition: width .7s ease; }
+.equiv-row    { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.equiv-box    { background: #f5faf5; border-radius: 12px; padding: 12px; text-align: center; border: 1px solid #ddeedd; }
+.equiv-val    { font-size: 18px; font-weight: 700; color: #1a5a2a; }
+.equiv-lbl    { font-size: 10px; color: #7a9a7a; margin-top: 2px; letter-spacing: .4px; }
 
-/* ── BOTTOM ROW ── */
-.bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-/* ── DONUT ── */
-.donut-wrap { position: relative; width: 160px; height: 160px; margin: 0 auto; }
-.donut-center {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  text-align: center;
-}
-.donut-pct { font-size: 22px; font-weight: 700; color: #1a5a2a; }
-.donut-lbl { font-size: 11px; color: #7a9a7a; }
-.donut-legend { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
-.legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3a5a3a; }
+/* LEGEND */
+.legend     { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3a5a3a; }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
-/* ── TREND CHART ── */
-.chart-wrap { position: relative; height: 190px; }
-
-/* ── TOAST ── */
+/* TOAST */
 .toast {
-  display: none;
-  position: fixed;
-  bottom: 24px; left: 50%; transform: translateX(-50%);
-  background: #1a5a2a;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 100px;
-  font-size: 14px;
-  font-weight: 500;
-  z-index: 999;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-}
-
-/* ── LOADING ── */
-.loading-spin {
-  display: inline-block;
-  width: 14px; height: 14px;
-  border: 2px solid rgba(255,255,255,0.4);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin .7s linear infinite;
-  vertical-align: middle;
-  margin-right: 6px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-
-@media (max-width: 900px) {
-  .main { grid-template-columns: 1fr; }
-  .top-row { grid-template-columns: 1fr 1fr; }
-  .top-row .summary-card { grid-column: 1/-1; }
-}
-@media (max-width: 540px) {
-  .top-row { grid-template-columns: 1fr; }
-  .bottom-row { grid-template-columns: 1fr; }
-  .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  display: none; position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  background: #1a5a2a; color: white; padding: 12px 24px;
+  border-radius: 100px; font-size: 14px; font-weight: 500;
+  z-index: 999; box-shadow: 0 4px 20px rgba(0,0,0,.2); white-space: nowrap;
 }
 </style>
 </head>
@@ -287,436 +173,395 @@ body {
 
 <!-- HEADER -->
 <div class="header">
-  <div class="header-left">
-    <div>
-      <div class="header-logo">🌿 FCSC <span>GreenTracker</span></div>
-      <div class="header-sub">Monitor your daily carbon footprint and build sustainable habits.</div>
-    </div>
+  <div>
+    <div class="logo">🌿 FCSC <span>GreenTracker</span></div>
+    <div class="logo-sub">Monitor your daily carbon footprint and build sustainable habits.</div>
   </div>
-  <div class="office-limit">
-    <div class="dot"></div>
+  <div class="badge">
+    <div class="badge-dot"></div>
     Office Limit: 0.9 kg CO₂/day
   </div>
 </div>
 
-<div class="main">
+<div class="page">
+  <div class="grid-main">
 
-  <!-- ══ LEFT COLUMN ══ -->
-  <div class="left-col">
+    <!-- ══ SIDEBAR ══ -->
+    <div class="sidebar">
 
-    <!-- INPUT CARD -->
-    <div class="card input-card">
-      <div class="card-title">Daily Input</div>
-      <div class="card-sub">Enter your usage for today.</div>
+      <div class="card input-card">
+        <div class="card-title">📝 Daily Input</div>
+        <div class="card-sub">Enter your usage for today.</div>
 
-      <div class="inp-label">Employee Name</div>
-      <input class="inp-field" id="inp-name" type="text" placeholder="e.g. Sarah Ahmed">
+        <div class="field-lbl">Employee Name</div>
+        <input class="text-inp" id="inp-name" type="text" placeholder="e.g. Sarah Ahmed">
 
-      <div class="inp-label">Email</div>
-      <input class="inp-field" id="inp-email" type="email" placeholder="e.g. sarah@fcsc.ae">
+        <div class="field-lbl">Email</div>
+        <input class="text-inp" id="inp-email" type="email" placeholder="e.g. sarah@fcsc.ae">
 
-      <div class="items-grid">
-        <div class="item-box">
-          <div class="inp-label">🍶 Bottles</div>
-          <div class="qty-wrap">
-            <button class="qty-btn" onclick="chg('bottles',-1)">−</button>
-            <input class="qty-num" id="v-bottles" type="number" value="0" min="0" oninput="updateLive()">
-            <button class="qty-btn" onclick="chg('bottles',1)">+</button>
+        <div class="items-grid">
+          <div>
+            <div class="field-lbl">🍶 Bottles</div>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="chg('bottles',-1)">−</button>
+              <div class="qty-val" id="v-bottles">0</div>
+              <button class="qty-btn" onclick="chg('bottles',1)">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="field-lbl">🍴 Cutlery</div>
+            <div class="qty-wrap">
+              <button class="qty-btn" onclick="chg('cutlery',-1)">−</button>
+              <div class="qty-val" id="v-cutlery">0</div>
+              <button class="qty-btn" onclick="chg('cutlery',1)">+</button>
+            </div>
           </div>
         </div>
-        <div class="item-box">
-          <div class="inp-label">🍴 Cutlery</div>
-          <div class="qty-wrap">
-            <button class="qty-btn" onclick="chg('cutlery',-1)">−</button>
-            <input class="qty-num" id="v-cutlery" type="number" value="0" min="0" oninput="updateLive()">
-            <button class="qty-btn" onclick="chg('cutlery',1)">+</button>
-          </div>
-        </div>
-        <div class="item-box" style="grid-column:1/-1">
-          <div class="inp-label">🥤 Cups</div>
+
+        <div class="item-full">
+          <div class="field-lbl">🥤 Cups</div>
           <div class="qty-wrap">
             <button class="qty-btn" onclick="chg('cups',-1)">−</button>
-            <input class="qty-num" id="v-cups" type="number" value="0" min="0" oninput="updateLive()">
+            <div class="qty-val" id="v-cups">0</div>
             <button class="qty-btn" onclick="chg('cups',1)">+</button>
           </div>
         </div>
+
+        <button class="btn-calc" id="btn-submit" onclick="submitLog()">Calculate Impact</button>
       </div>
 
-      <button class="btn-calc" id="btn-submit" onclick="submitLog()">Calculate Impact</button>
-    </div>
-
-    <!-- DID YOU KNOW -->
-    <div class="card fact-card">
-      <div class="fact-label">🌿 DID YOU KNOW?</div>
-      <div class="fact-text" id="fact-text">Loading a sustainability fact…</div>
-    </div>
-
-    <!-- TIP -->
-    <div class="card tip-card">
-      <div class="tip-label">💡 ACTIONABLE TIP</div>
-      <div class="tip-text" id="tip-text">Loading tip…</div>
-    </div>
-
-  </div>
-
-  <!-- ══ RIGHT COLUMN ══ -->
-  <div class="right-col">
-
-    <!-- TOP ROW: status | champion | summary -->
-    <div class="top-row">
-
-      <!-- ECO STATUS -->
-      <div class="status-card" id="status-card">
-        <div class="status-face" id="status-face">🌿</div>
-        <div class="status-title" id="status-title">Ready to log</div>
-        <div class="status-msg" id="status-msg">Enter your items and hit Calculate.</div>
+      <div class="card fact-card">
+        <div class="fact-lbl">🌿 DID YOU KNOW?</div>
+        <div class="fact-txt" id="fact-txt"></div>
       </div>
 
-      <!-- CHAMPION -->
-      <div class="champ-card">
-        <div class="champ-trophy">🏆</div>
-        <div class="champ-label">ECO CHAMPION</div>
-        <div class="champ-name" id="champ-name">Loading…</div>
-        <div class="champ-co2" id="champ-co2"></div>
-        <div class="champ-date" id="champ-date"></div>
+      <div class="card tip-card">
+        <div class="tip-lbl">💡 ACTIONABLE TIP</div>
+        <div class="tip-txt" id="tip-txt"></div>
       </div>
 
-      <!-- DAILY SUMMARY -->
-      <div class="card summary-card" id="summary-card">
-        <div class="card-title">Daily Summary</div>
-        <div class="summary-date" id="summary-date">Submit your data to see your summary.</div>
-        <div class="co2-big" id="co2-big">—</div>
-        <div class="co2-unit">KG CO₂ PRODUCED</div>
-        <div class="progress-label">
-          <span>Usage vs Limit</span>
-          <span id="pct-label">—</span>
+    </div>
+
+    <!-- ══ RIGHT ══ -->
+    <div class="right">
+
+      <!-- TOP ROW -->
+      <div class="top-row">
+
+        <!-- STATUS -->
+        <div class="status-card" id="status-card">
+          <div class="status-icon"  id="status-icon">🌿</div>
+          <div class="status-title" id="status-title">Ready to log</div>
+          <div class="status-msg"   id="status-msg">Enter your items and hit Calculate.</div>
         </div>
-        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-        <div class="equiv-row">
-          <div class="equiv-box">
-            <div class="equiv-val" id="eq-km">—</div>
-            <div class="equiv-lbl">DRIVING EQUIV.</div>
+
+        <!-- CHAMPION -->
+        <div class="champ-card">
+          <div class="champ-trophy">🏆</div>
+          <div class="champ-lbl">ECO CHAMPION</div>
+          <div class="champ-name" id="champ-name">Loading…</div>
+          <div class="champ-co2"  id="champ-co2"></div>
+          <div class="champ-date" id="champ-date"></div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="card summary-card">
+          <div class="card-title">Daily Summary</div>
+          <div class="summary-date" id="summary-date">Submit your data to see your summary.</div>
+          <div class="co2-big" id="co2-big">—</div>
+          <div class="co2-unit">KG CO₂ PRODUCED</div>
+          <div class="prog-row">
+            <span>Usage vs Limit</span>
+            <span id="pct-lbl">—</span>
           </div>
-          <div class="equiv-box">
-            <div class="equiv-val" id="eq-phones">—</div>
-            <div class="equiv-lbl">PHONES CHARGED</div>
+          <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+          <div class="equiv-row">
+            <div class="equiv-box">
+              <div class="equiv-val" id="eq-km">—</div>
+              <div class="equiv-lbl">DRIVING EQUIV.</div>
+            </div>
+            <div class="equiv-box">
+              <div class="equiv-val" id="eq-ph">—</div>
+              <div class="equiv-lbl">PHONES CHARGED</div>
+            </div>
           </div>
         </div>
+
       </div>
 
-    </div>
+      <!-- BOTTOM ROW -->
+      <div class="bottom-row">
 
-    <!-- BOTTOM ROW: donut | trend -->
-    <div class="bottom-row">
-
-      <!-- IMPACT SHARE DONUT -->
-      <div class="card">
-        <div class="card-title">Impact Share</div>
-        <div class="card-sub" id="donut-sub">Submit to see breakdown.</div>
-        <div class="donut-wrap">
-          <canvas id="donut-chart"></canvas>
-          <div class="donut-center">
-            <div class="donut-pct" id="donut-pct">—</div>
-            <div class="donut-lbl">of limit</div>
+        <!-- DONUT -->
+        <div class="card">
+          <div class="card-title">Impact Share</div>
+          <div class="card-sub" id="donut-sub">Submit to see breakdown.</div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <svg id="donut-svg" viewBox="0 0 140 140" style="width:140px;height:140px;">
+              <circle cx="70" cy="70" r="54" fill="none" stroke="#d4ecd4" stroke-width="14"/>
+              <circle id="donut-arc" cx="70" cy="70" r="54" fill="none" stroke="#27ae60" stroke-width="14"
+                stroke-dasharray="0 339.3" stroke-linecap="round"
+                transform="rotate(-90 70 70)" style="transition:stroke-dasharray .7s ease"/>
+              <text x="70" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="#1a5a2a" id="donut-pct">—</text>
+              <text x="70" y="82" text-anchor="middle" font-size="10" fill="#8aaa8a">of limit</text>
+            </svg>
+            <div class="legend">
+              <div class="legend-row"><div class="legend-dot" style="background:#27ae60"></div>My Footprint</div>
+              <div class="legend-row"><div class="legend-dot" style="background:#d4ecd4"></div>Remaining Allowance</div>
+            </div>
           </div>
         </div>
-        <div class="donut-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#2ecc71"></div> My Footprint</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#d4ecd4"></div> Remaining Allowance</div>
-        </div>
-      </div>
 
-      <!-- TREND -->
-      <div class="card">
-        <div class="card-title">Trend (Last 7 Entries)</div>
-        <div class="card-sub" id="trend-sub">Submit to load your trend.</div>
-        <div class="chart-wrap"><canvas id="trend-chart"></canvas></div>
+        <!-- TREND -->
+        <div class="card">
+          <div class="card-title">Trend (Last 7 Entries)</div>
+          <div class="card-sub" id="trend-sub">Submit to load your trend.</div>
+          <svg id="trend-svg" viewBox="0 0 340 160" style="width:100%;height:160px;">
+            <text x="170" y="90" text-anchor="middle" font-size="13" fill="#8aaa8a">No data yet</text>
+          </svg>
+        </div>
+
       </div>
 
     </div>
-
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-// ── CONFIG ──
 const SHEET_READ  = "https://docs.google.com/spreadsheets/d/1zGJEDTp8MYWXuMx68aJrilgRBVuMyTGVuqBNeTR3vN0/export?format=csv&gid=0";
-const SHEET_WRITE = "https://script.google.com/macros/s/AKfycbwewzoqph41PRcyunZxirldkcjHu6bSFwMIq6XroQQ6G4v3iAOar8-iIaMySSUL2ZH91g/exec";
-const OFFICE_LIMIT = 0.9;
-const CO2 = { bottles: 0.08, cutlery: 0.02, cups: 0.03 };
+const SHEET_WRITE = "https://script.google.com/macros/s/AKfycbxmzLweiFM4VZVP1b0og99sIG2_9RG7VWwKwQ1oQIrqFZjX5-DUxWRdv0gqlmdjEFq2jg/exec";
+const LIMIT = 0.9;
+const CO2F  = { bottles:0.08, cutlery:0.02, cups:0.03 };
 
 const FACTS = [
-  "A plastic bottle can take up to 450 years to decompose in the ocean. 🌊",
-  "A glass bottle can take up to 1 million years to decompose. ⏳",
+  "A plastic bottle takes up to 450 years to decompose in the ocean. 🌊",
+  "Only 9% of all plastic ever produced has been recycled. ♻️",
   "Every year, 8 million tonnes of plastic end up in our oceans. 🐋",
-  "Producing one plastic bottle emits roughly 80g of CO₂. 🌍",
-  "Only 9% of all plastic ever produced has been recycled. ♻️"
+  "A glass bottle can take up to 1 million years to decompose. ⏳"
 ];
 const TIPS = [
   "Bring your own reusable cutlery set tomorrow! 🍴",
-  "Try a small experiment: bring a reusable bottle and see how easy it feels. 🥤",
-  "One personal mug a day can replace hundreds of disposable cups each year. ☕",
-  "What if your team tried a plastic-free week? Small challenges create big change. 🤝",
-  "Carry a cloth bag — it can replace 500+ plastic bags over its lifetime. 🛍️"
+  "One personal mug a day can replace hundreds of disposable cups a year. ☕",
+  "Carry a cloth bag — it can replace 500+ plastic bags over its lifetime. 🛍️",
+  "What if your team tried a plastic-free week? Small habits create big change. 🤝"
 ];
 
-document.getElementById('fact-text').textContent = FACTS[Math.floor(Math.random()*FACTS.length)];
-document.getElementById('tip-text').textContent  = TIPS[Math.floor(Math.random()*TIPS.length)];
+document.getElementById('fact-txt').textContent = FACTS[Math.floor(Math.random()*FACTS.length)];
+document.getElementById('tip-txt').textContent  = TIPS[Math.floor(Math.random()*TIPS.length)];
 
-// ── QTY CONTROLS ──
-function chg(item, delta) {
-  const el = document.getElementById('v-' + item);
-  el.value = Math.max(0, parseInt(el.value||0) + delta);
-  updateLive();
-}
-function updateLive() {
-  // Just keeps values non-negative
-  ['bottles','cutlery','cups'].forEach(k => {
-    const el = document.getElementById('v-'+k);
-    if (parseInt(el.value) < 0) el.value = 0;
-  });
-}
-function getQty() {
-  return {
-    bottles: parseInt(document.getElementById('v-bottles').value)||0,
-    cutlery: parseInt(document.getElementById('v-cutlery').value)||0,
-    cups:    parseInt(document.getElementById('v-cups').value)||0
-  };
-}
-function calcCO2(q) {
-  return q.bottles*CO2.bottles + q.cutlery*CO2.cutlery + q.cups*CO2.cups;
+// QTY
+const qty = { bottles:0, cutlery:0, cups:0 };
+function chg(k, d) {
+  qty[k] = Math.max(0, qty[k] + d);
+  document.getElementById('v-'+k).textContent = qty[k];
 }
 
-// ── CHARTS ──
-let donutChart = null, trendChart = null;
+// PARSE CSV
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const hdrs  = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z_]/g,''));
+  return lines.slice(1).map(line => {
+    const vals = line.split(',');
+    const o = {};
+    hdrs.forEach((h,i) => o[h] = (vals[i]||'').trim());
+    o.employee    = o.employee || o.name || '';
+    o.bottles     = parseFloat(o.bottles)||0;
+    o.cutlery     = parseFloat(o.cutlery)||0;
+    o.cups        = parseFloat(o.cups)||0;
+    o.paper_items = parseFloat(o.paper_items)||0;
+    o.total_co2   = o.bottles*0.08 + o.cutlery*0.02 + o.cups*0.03 + o.paper_items*0.02;
+    const raw = o.date||'';
+    if (raw.includes('/')) {
+      const [d,m,y] = raw.split('/');
+      o._date = new Date(`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`);
+    } else { o._date = new Date(raw); }
+    return o;
+  }).filter(r => r.employee && r._date instanceof Date && !isNaN(r._date));
+}
 
+// CHAMPION
+let _allRows = [];
+async function loadChampion() {
+  try {
+    const res  = await fetch(SHEET_READ);
+    const text = await res.text();
+    _allRows   = parseCSV(text);
+    if (!_allRows.length) { setChamp('No data yet','',''); return; }
+    const latest    = _allRows.reduce((m,r) => r._date > m ? r._date : m, new Date(0));
+    const latestStr = latest.toISOString().slice(0,10);
+    const dayRows   = _allRows.filter(r => r._date.toISOString().slice(0,10) === latestStr);
+    if (!dayRows.length) { setChamp('No data yet','',''); return; }
+    const c = dayRows.reduce((m,r) => r.total_co2 < m.total_co2 ? r : m, dayRows[0]);
+    setChamp(
+      c.employee,
+      c.total_co2.toFixed(2) + ' kg CO₂',
+      '📅 ' + latest.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})
+    );
+  } catch(e) { setChamp('Unavailable','',''); }
+}
+function setChamp(name, co2, date) {
+  document.getElementById('champ-name').textContent = name;
+  document.getElementById('champ-co2').textContent  = co2;
+  document.getElementById('champ-date').textContent = date;
+}
+loadChampion();
+
+// SVG DONUT
 function renderDonut(total) {
-  const remaining = Math.max(OFFICE_LIMIT - total, 0);
-  const pct = Math.min(Math.round(total/OFFICE_LIMIT*100), 100);
-  document.getElementById('donut-pct').textContent = pct + '%';
-  document.getElementById('donut-sub').textContent = `Your footprint vs the ${OFFICE_LIMIT} kg office limit.`;
-
-  const color = total <= OFFICE_LIMIT*0.6 ? '#2ecc71' : total <= OFFICE_LIMIT ? '#f4c430' : '#e74c3c';
-  const ctx = document.getElementById('donut-chart').getContext('2d');
-  if (donutChart) donutChart.destroy();
-  donutChart = new Chart(ctx, {
-    type: 'doughnut',
-    data: {
-      datasets: [{
-        data: [total, remaining],
-        backgroundColor: [color, '#d4ecd4'],
-        borderWidth: 0,
-        hoverOffset: 4
-      }]
-    },
-    options: {
-      cutout: '72%',
-      plugins: { legend: { display: false }, tooltip: { enabled: false } },
-      animation: { duration: 700 }
-    }
-  });
+  const CIRC = 2 * Math.PI * 54;
+  const pct  = Math.min(total / LIMIT, 1);
+  const dash = pct * CIRC;
+  const col  = total <= LIMIT*0.6 ? '#27ae60' : total <= LIMIT ? '#f39c12' : '#e74c3c';
+  const arc  = document.getElementById('donut-arc');
+  arc.setAttribute('stroke-dasharray', `${dash.toFixed(1)} ${CIRC.toFixed(1)}`);
+  arc.setAttribute('stroke', col);
+  document.getElementById('donut-pct').textContent = Math.round(pct*100) + '%';
+  document.getElementById('donut-sub').textContent = `Your footprint vs the ${LIMIT} kg limit.`;
 }
 
+// SVG BAR CHART
 function renderTrend(rows) {
   const last7 = rows.slice(-7);
   if (!last7.length) return;
   document.getElementById('trend-sub').textContent = `Your last ${last7.length} logged entries.`;
 
-  const labels = last7.map(r => {
-    const d = r._date;
-    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace(',','');
+  const W=340, H=160, pt=10, pr=10, pb=38, pl=36;
+  const max    = Math.max(...last7.map(r=>r.total_co2), LIMIT, 0.1);
+  const bw     = (W - pl - pr) / last7.length;
+  const yScale = v => H - pb - (v/max)*(H-pt-pb);
+  const bH     = v => (v/max)*(H-pt-pb);
+  const col    = v => v<=LIMIT*0.6?'rgba(39,174,96,.8)':v<=LIMIT?'rgba(243,156,18,.8)':'rgba(231,76,60,.8)';
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('trend-svg');
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+  // gridlines
+  [0, 0.3, 0.6, 0.9].forEach(v => {
+    const y = yScale(v);
+    const line = document.createElementNS(NS,'line');
+    line.setAttribute('x1', pl); line.setAttribute('y1', y);
+    line.setAttribute('x2', W-pr); line.setAttribute('y2', y);
+    line.setAttribute('stroke','#eaf5ea'); line.setAttribute('stroke-width','1');
+    svg.appendChild(line);
+
+    const lbl = document.createElementNS(NS,'text');
+    lbl.setAttribute('x', pl-4); lbl.setAttribute('y', y+4);
+    lbl.setAttribute('font-size','9'); lbl.setAttribute('fill','#8aaa8a');
+    lbl.setAttribute('text-anchor','end');
+    lbl.textContent = v.toFixed(1);
+    svg.appendChild(lbl);
   });
-  const data = last7.map(r => +r.total_co2.toFixed(3));
-  const ctx = document.getElementById('trend-chart').getContext('2d');
-  if (trendChart) trendChart.destroy();
-  trendChart = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels,
-      datasets: [{
-        label: 'kg CO₂',
-        data,
-        backgroundColor: data.map(v => v <= OFFICE_LIMIT*0.6 ? 'rgba(46,204,113,0.75)' : v <= OFFICE_LIMIT ? 'rgba(244,196,48,0.75)' : 'rgba(231,76,60,0.75)'),
-        borderRadius: 6,
-        borderSkipped: false
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.y} kg CO₂` } } },
-      scales: {
-        x: { grid: { display:false }, ticks: { font: { size:10 }, maxRotation:45 } },
-        y: { grid: { color:'#eaf5ea' }, ticks: { font: { size:11 } }, beginAtZero: true }
-      }
-    }
+
+  // limit dashed line
+  const lim = document.createElementNS(NS,'line');
+  lim.setAttribute('x1', pl); lim.setAttribute('y1', yScale(LIMIT));
+  lim.setAttribute('x2', W-pr); lim.setAttribute('y2', yScale(LIMIT));
+  lim.setAttribute('stroke','#e74c3c'); lim.setAttribute('stroke-width','1');
+  lim.setAttribute('stroke-dasharray','4,3');
+  svg.appendChild(lim);
+
+  // bars + labels
+  last7.forEach((r,i) => {
+    const x  = pl + i*bw + bw*0.15;
+    const bW = bw * 0.7;
+    const rect = document.createElementNS(NS,'rect');
+    rect.setAttribute('x', x); rect.setAttribute('y', yScale(r.total_co2));
+    rect.setAttribute('width', bW); rect.setAttribute('height', bH(r.total_co2));
+    rect.setAttribute('rx','4'); rect.setAttribute('fill', col(r.total_co2));
+    svg.appendChild(rect);
+
+    const lbl = r._date.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+    const txt = document.createElementNS(NS,'text');
+    txt.setAttribute('x', x+bW/2); txt.setAttribute('y', H-pb+14);
+    txt.setAttribute('font-size','9'); txt.setAttribute('fill','#8aaa8a');
+    txt.setAttribute('text-anchor','middle');
+    txt.textContent = lbl;
+    svg.appendChild(txt);
   });
 }
 
-// ── PARSE SHEET ──
-function parseSheet(text) {
-  const lines = text.trim().split('\n');
-  const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z_]/g,''));
-  return lines.slice(1).map(line => {
-    const vals = line.split(',');
-    const obj = {};
-    headers.forEach((h,i) => obj[h] = (vals[i]||'').trim());
-    obj.employee    = obj.employee || obj.name || '';
-    obj.bottles     = parseFloat(obj.bottles)||0;
-    obj.cutlery     = parseFloat(obj.cutlery)||0;
-    obj.cups        = parseFloat(obj.cups)||0;
-    obj.paper_items = parseFloat(obj.paper_items)||0;
-    obj.total_co2   = obj.bottles*0.08 + obj.cutlery*0.02 + obj.cups*0.03 + obj.paper_items*0.02;
-    const raw = obj.date||'';
-    if (raw.includes('/')) {
-      const [d,m,y] = raw.split('/');
-      obj._date = new Date(`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`);
-    } else {
-      obj._date = new Date(raw);
-    }
-    return obj;
-  }).filter(r => r.employee && !isNaN(obj => obj._date));
-}
-
-// ── LOAD CHAMPION on page load ──
-async function loadChampion() {
-  try {
-    const res  = await fetch(SHEET_READ);
-    const text = await res.text();
-    const lines = text.trim().split('\n');
-    const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/\s+/g,'_').replace(/[^a-z_]/g,''));
-
-    const rows = lines.slice(1).map(line => {
-      const vals = line.split(',');
-      const obj = {};
-      headers.forEach((h,i) => obj[h] = (vals[i]||'').trim());
-      obj.employee = obj.employee || obj.name || '';
-      obj.bottles  = parseFloat(obj.bottles)||0;
-      obj.cutlery  = parseFloat(obj.cutlery)||0;
-      obj.cups     = parseFloat(obj.cups)||0;
-      obj.paper_items = parseFloat(obj.paper_items)||0;
-      obj.total_co2 = obj.bottles*0.08 + obj.cutlery*0.02 + obj.cups*0.03 + obj.paper_items*0.02;
-      const raw = obj.date||'';
-      let d;
-      if (raw.includes('/')) {
-        const [dd,mm,yy] = raw.split('/');
-        d = new Date(`${yy}-${mm.padStart(2,'0')}-${dd.padStart(2,'0')}`);
-      } else { d = new Date(raw); }
-      obj._date = d;
-      return obj;
-    }).filter(r => r.employee && r._date instanceof Date && !isNaN(r._date));
-
-    if (!rows.length) { document.getElementById('champ-name').textContent='No data yet'; return; }
-
-    // find latest date
-    const latestDate = rows.reduce((m,r)=>r._date>m?r._date:m, new Date(0));
-    const latestStr  = latestDate.toISOString().slice(0,10);
-    const dayRows    = rows.filter(r=>r._date.toISOString().slice(0,10)===latestStr);
-
-    if (!dayRows.length) { document.getElementById('champ-name').textContent='No data yet'; return; }
-
-    const champ = dayRows.reduce((m,r)=>r.total_co2<m.total_co2?r:m, dayRows[0]);
-    document.getElementById('champ-name').textContent = champ.employee;
-    document.getElementById('champ-co2').textContent  = `${champ.total_co2.toFixed(2)} kg CO₂`;
-    document.getElementById('champ-date').textContent = `📅 ${latestDate.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}`;
-
-    // store rows globally for trend after submit
-    window._allRows = rows;
-  } catch(e) {
-    document.getElementById('champ-name').textContent = 'Unavailable';
-  }
-}
-loadChampion();
-
-// ── UPDATE STATUS CARD ──
+// STATUS CARD
 function updateStatus(total) {
   const card  = document.getElementById('status-card');
-  const face  = document.getElementById('status-face');
+  const icon  = document.getElementById('status-icon');
   const title = document.getElementById('status-title');
   const msg   = document.getElementById('status-msg');
 
-  if (total <= OFFICE_LIMIT * 0.6) {
-    card.style.background = '#f0faf4'; card.style.borderColor = '#2ecc71';
-    face.textContent = '😊'; title.style.color = '#1a7a3a';
-    title.textContent = 'Eco-Superstar! 🌟';
-    msg.textContent = "You're crushing it! The planet loves you.";
-  } else if (total <= OFFICE_LIMIT) {
-    card.style.background = '#fffbf0'; card.style.borderColor = '#f4c430';
-    face.textContent = '🙂'; title.style.color = '#8a6000';
-    title.textContent = 'On Track 👍';
-    msg.textContent = "Good effort! A little mindfulness goes a long way.";
+  let bg, border, tc, ic, ti, ms;
+  if (total <= LIMIT*0.6) {
+    bg='#f0faf4'; border='#27ae60'; tc='#1a7a3a';
+    ic='😊'; ti='Eco-Superstar! 🌟'; ms="You're crushing it! The planet loves you.";
+  } else if (total <= LIMIT) {
+    bg='#fffbf0'; border='#f39c12'; tc='#8a6000';
+    ic='🙂'; ti='On Track 👍'; ms="Good effort! A little mindfulness goes a long way.";
   } else {
-    card.style.background = '#fff5f5'; card.style.borderColor = '#e74c3c';
-    face.textContent = '😟'; title.style.color = '#a00000';
-    title.textContent = 'Needs Attention ⚠️';
-    msg.textContent = "Above the limit today. Let's try a greener tomorrow.";
+    bg='#fff5f5'; border='#e74c3c'; tc='#a00000';
+    ic='😟'; ti='Needs Attention ⚠️'; ms="Above the limit today. Let's try greener tomorrow.";
   }
+  card.style.background   = bg;
+  card.style.borderColor  = border;
+  icon.textContent        = ic;
+  title.style.color       = tc;
+  title.textContent       = ti;
+  msg.textContent         = ms;
 }
 
-// ── SUBMIT ──
+// SUBMIT
 async function submitLog() {
   const name  = document.getElementById('inp-name').value.trim();
   const email = document.getElementById('inp-email').value.trim();
-  if (!name)  { showToast('❌ Please enter your name.'); return; }
+  if (!name)  { showToast('❌ Please enter your name.');  return; }
   if (!email) { showToast('❌ Please enter your email.'); return; }
 
-  const q     = getQty();
-  const total = calcCO2(q);
+  const total = qty.bottles*CO2F.bottles + qty.cutlery*CO2F.cutlery + qty.cups*CO2F.cups;
   const today = new Date().toISOString().slice(0,10);
-
-  const btn = document.getElementById('btn-submit');
-  btn.disabled = true;
-  btn.innerHTML = '<span class="loading-spin"></span>Saving…';
+  const btn   = document.getElementById('btn-submit');
+  btn.disabled = true; btn.textContent = 'Saving…';
 
   try {
     await fetch(SHEET_WRITE, {
-      method: 'POST', mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date: today, employee: name, email, bottles: q.bottles, cutlery: q.cutlery, cups: q.cups, paper_items: 0, plates: 0 })
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ date:today, employee:name, email, bottles:qty.bottles, cutlery:qty.cutlery, cups:qty.cups, paper_items:0, plates:0 })
     });
 
-    // ── UPDATE UI ──
-    const pct = Math.min(Math.round(total/OFFICE_LIMIT*100),100);
-    const km  = (total*5).toFixed(1);
-    const ph  = Math.round(total*122);
-
-    document.getElementById('co2-big').textContent   = total.toFixed(3);
-    document.getElementById('summary-date').textContent = `${name}'s footprint for ${new Date().toLocaleDateString('en-US',{month:'numeric',day:'numeric',year:'numeric'})}`;
-    document.getElementById('pct-label').textContent = pct + '%';
-    document.getElementById('prog-fill').style.width = pct + '%';
-    document.getElementById('prog-fill').style.background = total<=OFFICE_LIMIT*0.6?'#2ecc71':total<=OFFICE_LIMIT?'#f4c430':'#e74c3c';
-    document.getElementById('eq-km').textContent     = km + ' km';
-    document.getElementById('eq-phones').textContent = ph;
+    // Summary
+    const pct = Math.min(Math.round(total/LIMIT*100), 100);
+    const fillCol = total<=LIMIT*0.6?'#27ae60':total<=LIMIT?'#f39c12':'#e74c3c';
+    document.getElementById('co2-big').textContent      = total.toFixed(3);
+    document.getElementById('summary-date').textContent = `${name}'s footprint for today`;
+    document.getElementById('pct-lbl').textContent      = pct + '%';
+    const fill = document.getElementById('prog-fill');
+    fill.style.width      = pct + '%';
+    fill.style.background = fillCol;
+    document.getElementById('eq-km').textContent = (total*5).toFixed(1) + ' km';
+    document.getElementById('eq-ph').textContent = Math.round(total*122);
 
     updateStatus(total);
     renderDonut(total);
 
-    // Trend: filter user's own rows
-    if (window._allRows) {
-      const myRows = window._allRows.filter(r => r.employee.toLowerCase() === name.toLowerCase());
-      // add today's entry for trend
-      myRows.push({ _date: new Date(), total_co2: total });
-      renderTrend(myRows);
-    }
+    // Trend
+    const mine = _allRows.filter(r => r.employee.toLowerCase() === name.toLowerCase());
+    mine.push({ _date: new Date(), total_co2: total });
+    renderTrend(mine);
 
-    // refresh champion
-    window._allRows = null;
+    _allRows = [];
     loadChampion();
-
     showToast(`✅ Logged! ${total.toFixed(3)} kg CO₂ today.`);
   } catch(e) {
-    showToast('❌ Failed to save. Check your connection.');
+    showToast('❌ Save failed. Check your connection.');
   }
 
-  btn.disabled = false;
-  btn.textContent = 'Calculate Impact';
+  btn.disabled = false; btn.textContent = 'Calculate Impact';
 }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';
-  setTimeout(() => t.style.display='none', 4000);
+  setTimeout(() => t.style.display = 'none', 4000);
 }
 </script>
 </body>
